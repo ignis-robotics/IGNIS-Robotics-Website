@@ -67,9 +67,10 @@ Sentence case everywhere except mono metadata. No all-caps display headings.
 - **Document** (`.doc-*`) — the prospectus: cover, four-field meta strip, numbered
   sections, tables, and a title block at the end carrying team, fiscal sponsor, EIN,
   and season.
-- **Logo field** (`.tier`) — one black plate, tier label in a left column, logos sized
-  by a per-logo `--logo-h` so Apple's square mark and Argosy's wide lockup carry the
-  same optical weight.
+- **Logo field** (`.tier`) — one black plate per tier. The tier name sits in a left
+  column; logos are sized by a per-logo `--logo-h` times a per-tier `--logo-scale`
+  (Title 2.3×, Core 1.3×, Gold 1.1×, Supporter 0.72×) so the ladder reads before any logo
+  is examined. The Title plate carries the 2px blue rule the build-season column uses.
 
 ## Motion
 
@@ -81,8 +82,8 @@ hover transition on transform or border colour. All of it collapses under
 ## Print
 
 `@media print` flips the prospectus to ink on paper, hides the masthead, colophon, and
-action rows, and forces the logo band to stay dark because every sponsor logo is white.
-Keep the title block on the last page.
+action rows, and forces the logo band and each sponsor tier's logo field to stay dark
+because every sponsor logo is white. Keep the title block on the last page.
 
 ## Do not regress
 
@@ -90,4 +91,6 @@ Keep the title block on the last page.
 - Do not put a mono uppercase label above a heading.
 - Do not use `#0025ff` for text on the dark background.
 - Do not add a second accent hue. Tier levels are not a colour scale.
+- Do not flatten the sponsor tier ladder. Rank is carried by logo size, type size, and
+  row padding together; changing one without the others breaks the read.
 - Do not set display type in all caps or below `-0.04em` tracking.

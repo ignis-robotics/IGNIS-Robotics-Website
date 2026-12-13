@@ -657,32 +657,65 @@ main { flex: 1; }
 
 /* ---------- sponsor tiers ---------- */
 
-.tiers {
-  border-top: 1px solid var(--rule-hard);
-}
-
 .tier {
+  --logo-scale: 1;
   display: grid;
-  grid-template-columns: minmax(10rem, 15rem) minmax(0, 1fr);
+  grid-template-columns: minmax(10.5rem, 15rem) minmax(0, 1fr);
   border-bottom: 1px solid var(--rule);
   background: var(--plate);
 }
 
-.tier-name {
+/* The ladder. Logo size, type size, and row padding all fall away with the
+   tier, so the top level reads first and the footnote reads last. Blue marks
+   the top level once, the same move the build-season column already makes. */
+.tier--title { --logo-scale: 2.3; border-top: 2px solid var(--signal); }
+.tier--core { --logo-scale: 1.3; }
+.tier--gold { --logo-scale: 1.1; }
+.tier--supporter { --logo-scale: 0.72; }
+
+.tier-head {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  padding: 1.75rem 1.5rem 1.75rem 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.5rem 1.5rem 1.5rem 0;
   border-right: 1px solid var(--rule);
 }
 
-.tier-name h2 {
+.tier-name {
+  font-size: 1.0625rem;
+  font-variation-settings: 'wdth' 108;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.tier--title .tier-name {
+  font-size: clamp(1.6rem, 2.5vw, 2.25rem);
+  letter-spacing: -0.038em;
+}
+
+.tier--core .tier-name {
+  font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+}
+
+.tier--gold .tier-name {
+  color: var(--text-2);
+}
+
+.tier--supporter .tier-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.tier-meta {
   font-family: var(--mono);
   font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
   line-height: 1.4;
 }
 
@@ -694,6 +727,15 @@ main { flex: 1; }
   padding: 1.75rem 0 1.75rem clamp(1.25rem, 3vw, 2.5rem);
 }
 
+.tier--title .tier-logos {
+  padding-block: clamp(2.5rem, 4vw, 3.75rem);
+  gap: clamp(2.5rem, 5.5vw, 4.5rem);
+}
+
+.tier--core .tier-logos { padding-block: clamp(2rem, 3vw, 2.5rem); }
+.tier--gold .tier-logos { padding-block: 1.6rem; }
+.tier--supporter .tier-logos { padding-block: 1.15rem; }
+
 .logo {
   display: flex;
   align-items: center;
@@ -703,7 +745,7 @@ main { flex: 1; }
 .logo a { display: flex; }
 
 .logo img {
-  height: var(--logo-h, 1.75rem);
+  height: calc(var(--logo-h, 1.75rem) * var(--logo-scale, 1));
   width: auto;
   max-width: min(52vw, 15rem);
   object-fit: contain;
@@ -719,8 +761,6 @@ main { flex: 1; }
   background: var(--plate-2);
   border-top: 1px solid var(--rule-soft);
 }
-
-.tier--supporter .tier-name h2 { color: var(--text-3); }
 
 /* ---------- data blocks ---------- */
 
@@ -1300,18 +1340,27 @@ tr.is-total td {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tier-name {
+  .tier-head {
     border-right: none;
     border-bottom: 1px solid var(--rule-soft);
-    padding: 1rem 0;
-    align-items: center;
+    padding: 1.25rem 0 1.1rem;
+    gap: 0.4rem;
   }
 
   .tier-logos {
-    padding: 1.5rem 0 1.75rem;
+    padding: 1rem 0 1.5rem;
     gap: 1.75rem 2.25rem;
     justify-content: flex-start;
   }
+
+  .tier--title .tier-logos {
+    padding-block: 1.25rem 1.75rem;
+    gap: 1.5rem 2rem;
+  }
+
+  .tier--core .tier-logos,
+  .tier--gold .tier-logos { padding-block: 1rem 1.25rem; }
+  .tier--supporter .tier-logos { padding-block: 0.85rem 1rem; }
 
   .fact {
     grid-template-columns: minmax(0, 1fr);
@@ -1442,6 +1491,35 @@ tr.is-total td {
   }
 
   .logo-band img { filter: none !important; }
+
+  /* The sponsors list prints as paper with one dark logo field per tier,
+     because every sponsor mark is white. */
+  .tiers,
+  .tier { border-color: #ccc !important; }
+
+  .tier {
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  .tier--title { border-top-color: #1d4ed8 !important; }
+
+  .tier-head { border-color: #ddd !important; }
+
+  .tier-name { color: #111 !important; }
+
+  .tier--gold .tier-name,
+  .tier--supporter .tier-name { color: #444 !important; }
+
+  .tier-meta { color: #666 !important; }
+
+  .tier-logos {
+    background: #0a0a0a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .tier-logos img { filter: none !important; }
 
   .table-wrap { overflow: visible !important; }
 

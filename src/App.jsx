@@ -34,7 +34,7 @@ const seasonPhases = [
 
 const sponsorTiers = [
   {
-    tier: 'Title Sponsors',
+    tier: 'Title sponsors',
     slug: 'title',
     sponsors: [
       {
@@ -52,7 +52,7 @@ const sponsorTiers = [
     ],
   },
   {
-    tier: 'Core Sponsors',
+    tier: 'Core sponsors',
     slug: 'core',
     sponsors: [
       {
@@ -64,7 +64,7 @@ const sponsorTiers = [
     ],
   },
   {
-    tier: 'Gold Sponsors',
+    tier: 'Gold sponsors',
     slug: 'gold',
     sponsors: [
       {
@@ -77,7 +77,7 @@ const sponsorTiers = [
         name: 'PG&E',
         logo: './images/PGE_Logo.svg',
         link: 'https://www.pge.com/',
-        logoHeight: '2.9rem',
+        logoHeight: '2.45rem',
       },
       {
         name: 'Protocase',
@@ -91,9 +91,9 @@ const sponsorTiers = [
 
 const teamSupport = {
   name: 'FRC Team 3256 · WarriorBorgs',
-  logo: './images/WarriorBorgs_3256_Logo.png',
+  logo: './images/WarriorBorgs_3256_Logo_trim.png',
   link: 'https://www.thebluealliance.com/team/3256',
-  logoHeight: '2.9rem',
+  logoHeight: '2.6rem',
 }
 
 const prospectusTiers = [
@@ -520,10 +520,10 @@ function Sponsors() {
       <section className="section section--flush">
         <div className="wrap">
           <div className="tiers">
-            {sponsorTiers.map(({ tier, sponsors }) => (
-              <div className="tier" key={tier}>
-                <div className="tier-name">
-                  <h2>{tier}</h2>
+            {sponsorTiers.map(({ tier, slug, sponsors }) => (
+              <div className={`tier tier--${slug}`} key={tier}>
+                <div className="tier-head">
+                  <h2 className="tier-name">{tier}</h2>
                 </div>
                 <div className="tier-logos">
                   {sponsors.map((sponsor) => (
@@ -533,12 +533,12 @@ function Sponsors() {
               </div>
             ))}
             <div className="tier tier--supporter">
-              <div className="tier-name">
-                <h2>Substantial Supporter</h2>
+              <div className="tier-head">
+                <h2 className="tier-name">Substantial supporter</h2>
+                <span className="tier-meta">Team 3256 · WarriorBorgs</span>
               </div>
               <div className="tier-logos">
                 <SponsorLogo sponsor={teamSupport} />
-                <span className="mono">Team 3256 · WarriorBorgs</span>
               </div>
             </div>
           </div>
