@@ -8,289 +8,93 @@ const navItems = [
   ['/contact', 'Contact'],
 ]
 
-function App() {
-  const location = useLocation()
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    setMenuOpen(false)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [location.pathname])
-
-  return (
-    <div className="app-shell">
-      <header className="site-header">
-        <Link className="brand" to="/" aria-label="IGNIS Robotics home">
-          <img src="./images/Team logo.png" alt="IGNIS Robotics logo" />
-          <div className="brand-text">
-            <span className="brand-title">IGNIS Robotics</span>
-            <span className="brand-subtitle">FRC Team 12034 · Milpitas, CA</span>
-          </div>
-        </Link>
-        <button
-          className="menu-toggle"
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
-          aria-controls="site-nav"
-          aria-label="Toggle navigation menu"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        <nav
-          id="site-nav"
-          className={`site-nav ${menuOpen ? 'is-open' : ''}`}
-          aria-label="Main navigation"
-        >
-          {navItems.map(([path, label]) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path === '/'}
-              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-            >
-              {label}
-            </NavLink>
-          ))}
-          <Link className="nav-cta" to="/contact">
-            Join the team
-          </Link>
-        </nav>
-      </header>
-
-      <main>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/sponsors" element={<Sponsors />} />
-          <Route path="/prospectus" element={<Prospectus />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-
-      <footer className="site-footer">
-        <div className="section-wrap footer-content">
-          <div className="footer-meta">
-            <span className="footer-team-id">IGNIS Robotics · FRC Team 12034</span>
-            <span className="footer-location">Milpitas High School · Milpitas, California</span>
-            <p className="footer-nonprofit">
-              Fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3) tax-exempt public charity.
-            </p>
-          </div>
-          <nav className="footer-nav" aria-label="Footer navigation">
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-            <Link to="/sponsors">Sponsors</Link>
-            <Link to="/contact">Contact</Link>
-            <a
-              href="https://hcb.hackclub.com/donations/start/ignis-robotics"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Hack Club Bank ↗
-            </a>
-          </nav>
-        </div>
-      </footer>
-    </div>
-  )
-}
-
-function SectionTag({ children }) {
-  return <div className="section-tag">{children}</div>
-}
-
-function PageIntro({ tag, title, copy }) {
-  return (
-    <section className="page-intro section-wrap">
-      {tag && <SectionTag>{tag}</SectionTag>}
-      <h1>{title}</h1>
-      {copy && <p>{copy}</p>}
-    </section>
-  )
-}
-
-function Home() {
-  return (
-    <>
-      <section className="hero section-wrap">
-        <div className="hero-copy">
-          <SectionTag>FRC Team 12034 · Milpitas High School</SectionTag>
-          <h1>Engineering competition robots from the ground up.</h1>
-          <p className="hero-lede">
-            We are a student-founded and student-led FIRST Robotics Competition team at Milpitas High School.
-            Each season, we design, machine, wire, and program a 120-pound competition robot on a strict six-week timeline.
-          </p>
-          <div className="hero-actions">
-            <Link className="btn-primary" to="/about">
-              About our program
-            </Link>
-            <a
-              className="btn-secondary"
-              href="https://www.firstinspires.org/programs/frc/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              What is FRC? ↗
-            </a>
-          </div>
-          <p className="hero-manifesto">
-            We welcome any Milpitas High student regardless of prior background. Experienced members teach CAD, shop tools, wiring, and robot code during our fall training cycle.
-          </p>
-        </div>
-        <div className="hero-media">
-          <div className="hero-image-wrap">
-            <img src="./images/Frontpageimage.png" alt="IGNIS Robotics team members gathered together" />
-          </div>
-        </div>
-      </section>
-
-      <section className="section-wrap home-pillars">
-        <SectionTag>How we operate</SectionTag>
-        <div className="pillar-grid">
-          <article className="pillar-card">
-            <span className="pillar-index">01</span>
-            <h3>Student-led operations</h3>
-            <p>
-              Students lead every part of the team: CAD modeling, CNC machining, electrical wiring, autonomous software, sponsor outreach, and logistics.
-            </p>
-          </article>
-          <article className="pillar-card">
-            <span className="pillar-index">02</span>
-            <h3>Six-week build season</h3>
-            <p>
-              From the January game reveal to regional competitions in March, we prototype, fabricate, and calibrate an industrial-sized machine under hard deadlines.
-            </p>
-          </article>
-          <article className="pillar-card">
-            <span className="pillar-index">03</span>
-            <h3>Hands-on fall training</h3>
-            <p>
-              Before build season begins, we run weekly workshops teaching Onshape, power tools, safety protocols, electronics, and WPILib Java programming.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section-wrap">
-        <div className="home-cta-strip">
-          <div>
-            <h2>Interested in joining or supporting the team?</h2>
-            <p>
-              We are always open to prospective students, engineering mentors from the community, and sponsor partnerships.
-            </p>
-          </div>
-          <Link className="btn-primary" to="/contact">
-            Get in touch
-          </Link>
-        </div>
-      </section>
-    </>
-  )
-}
-
-function About() {
-  return (
-    <>
-      <PageIntro
-        tag="The Program"
-        title="Hands-on engineering under real competition constraints."
-        copy="FIRST Robotics Competition gives high school students practical experience in mechanical design, electrical routing, embedded programming, and team operations."
-      />
-      <section className="section-wrap about-sections">
-        <article className="editorial-block">
-          <div className="editorial-media">
-            <img src="./images/What-is-FRC.jpg" alt="Robots competing in a FIRST Robotics match" />
-          </div>
-          <div className="editorial-content">
-            <SectionTag>The Challenge</SectionTag>
-            <h2>Six weeks to build an industrial robot.</h2>
-            <p>
-              In early January, FIRST releases a brand-new game challenge with specific scoring objectives and field obstacles. Teams receive the rules and have six weeks to brainstorm game strategy, prototype intake and shooter mechanisms, design full assemblies in CAD, machine aluminum components, and wire control electronics.
-            </p>
-            <p>
-              Every robot must stay within strict size and weight constraints (typically 125 pounds without battery and bumpers) while operating reliably across dozens of high-intensity matches.
-            </p>
-          </div>
-        </article>
-
-        <article className="editorial-block reverse">
-          <div className="editorial-media">
-            <img src="./images/mission image.jpeg" alt="IGNIS Robotics team working on hardware" />
-          </div>
-          <div className="editorial-content">
-            <SectionTag>Our Approach</SectionTag>
-            <h2>Lowering the barrier to competitive robotics.</h2>
-            <p>
-              Around 60% of our members join with little to no previous STEM or robotics experience. Rather than reserving robot development for seniors, we run a structured fall training curriculum where new members handle shop tools, assemble test mechanisms, and write robot code immediately.
-            </p>
-            <p>
-              Students learn through direct peer mentorship, taking ownership of entire subassemblies and competition systems.
-            </p>
-          </div>
-        </article>
-
-        <div className="training-callout">
-          <h3>Fall Training Curriculum</h3>
-          <p>
-            Workshops run weekly throughout the fall semester at Milpitas High School. Modules cover 3D modeling in Onshape, shop tool safety, motor and gearbox selection, sensor integration, and Java programming with WPILib. No prior experience required.
-          </p>
-        </div>
-      </section>
-    </>
-  )
-}
+const seasonPhases = [
+  {
+    when: 'Sep – Dec',
+    what: 'Fall training',
+    body: 'Weekly workshops on Onshape, shop safety, motors, sensors, and WPILib Java. New members start here.',
+  },
+  {
+    when: 'January',
+    what: 'Kickoff',
+    body: 'FIRST publishes the season’s game. We read the rules, argue about strategy, and pick a design direction.',
+  },
+  {
+    when: 'Jan – Feb',
+    what: 'Build season',
+    body: 'Six weeks to design, machine, wire, and program a 120-pound robot. The schedule stops being theoretical here.',
+    build: true,
+  },
+  {
+    when: 'March',
+    what: 'Regionals',
+    body: 'Practice matches, qualification rounds, and repair work in the pits between them.',
+  },
+]
 
 const sponsorTiers = [
   {
     tier: 'Title Sponsors',
+    slug: 'title',
     sponsors: [
       {
         name: 'Apple',
         logo: './images/Apple_Logo_White_lg.svg',
         link: 'https://www.apple.com/',
+        logoHeight: '2.4rem',
       },
       {
         name: 'NASA',
         logo: './images/NASA_Logo.svg',
         link: 'https://www.nasa.gov/',
+        logoHeight: '2.65rem',
       },
     ],
   },
   {
     tier: 'Core Sponsors',
+    slug: 'core',
     sponsors: [
       {
         name: 'Argosy Foundation',
         logo: './images/Argosy_Foundation_Logo_White.png',
         link: 'https://www.argosyfnd.org/',
+        logoHeight: '3.1rem',
       },
     ],
   },
   {
     tier: 'Gold Sponsors',
+    slug: 'gold',
     sponsors: [
       {
         name: 'Google',
         logo: './images/Google_Logo.svg',
         link: 'https://www.google.com/',
+        logoHeight: '2.05rem',
       },
       {
         name: 'PG&E',
         logo: './images/PGE_Logo.svg',
         link: 'https://www.pge.com/',
+        logoHeight: '2.9rem',
       },
       {
         name: 'Protocase',
         logo: './images/Protocase_Logo_White.png',
         link: 'https://www.protocase.com/',
+        logoHeight: '2.45rem',
       },
     ],
   },
 ]
+
+const teamSupport = {
+  name: 'FRC Team 3256 · WarriorBorgs',
+  logo: './images/WarriorBorgs_3256_Logo.png',
+  link: 'https://www.thebluealliance.com/team/3256',
+  logoHeight: '2.9rem',
+}
 
 const prospectusTiers = [
   {
@@ -341,109 +145,452 @@ const prospectusBudget = [
   ['Field elements & contingency', '$1,000', 'Practice field, unexpected costs'],
 ]
 
-const teamSupport = {
-  name: 'FRC Team 3256 — WarriorBorgs',
-  logo: './images/WarriorBorgs_3256_Logo.png',
-  link: 'https://www.thebluealliance.com/team/3256',
+const allSponsors = sponsorTiers.flatMap(({ sponsors }) => sponsors)
+
+function App() {
+  const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    setMenuOpen(false)
+    window.scrollTo(0, 0)
+  }, [location.pathname])
+
+  return (
+    <div className="shell">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+
+      <header className="masthead">
+        <div className="wrap masthead-inner">
+          <Link className="brand" to="/" aria-label="IGNIS Robotics home">
+            <span className="mark" aria-hidden="true" />
+            <span className="wordmark">
+              <span className="wordmark-name">Ignis Robotics</span>
+              <span className="wordmark-sub">Team 12034 · Milpitas, CA</span>
+            </span>
+          </Link>
+
+          <nav
+            id="site-nav"
+            className={`nav ${menuOpen ? 'is-open' : ''}`}
+            aria-label="Main"
+          >
+            {navItems.map(([path, label]) => (
+              <NavLink
+                key={path}
+                to={path}
+                end={path === '/'}
+                className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
+              >
+                {label}
+              </NavLink>
+            ))}
+            <Link className="nav-cta-mobile" to="/prospectus">
+              Support the team <span aria-hidden="true">→</span>
+            </Link>
+          </nav>
+
+          <Link className="masthead-cta" to="/prospectus">
+            Support the team <span aria-hidden="true">→</span>
+          </Link>
+
+          <button
+            className="menu-btn"
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          >
+            <i aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/sponsors" element={<Sponsors />} />
+          <Route path="/prospectus" element={<Prospectus />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+
+      <footer className="colophon">
+        <div className="wrap colophon-inner">
+          <div className="colophon-left">
+            <span className="colophon-name">Ignis Robotics</span>
+            <span className="colophon-line">FRC Team 12034 · Milpitas High School</span>
+            <span className="colophon-line">1285 Escuela Pkwy, Milpitas, California</span>
+            <p className="colophon-legal">
+              Fiscally sponsored by The Hack Foundation (Hack Club), a 501(c)(3)
+              tax-exempt public charity.
+            </p>
+          </div>
+          <nav className="colophon-nav" aria-label="Footer">
+            <Link to="/about">About</Link>
+            <Link to="/sponsors">Sponsors</Link>
+            <Link to="/prospectus">Prospectus</Link>
+            <Link to="/contact">Contact</Link>
+            <a href="https://hcb.hackclub.com/donations/start/ignis-robotics" target="_blank" rel="noreferrer">
+              Hack Club Bank ↗
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+function PageHead({ title, children }) {
+  return (
+    <div className="wrap page-head">
+      <h1>{title}</h1>
+      {children && <p>{children}</p>}
+    </div>
+  )
+}
+
+function HeroFigure() {
+  return (
+    <figure className="hero-figure">
+      <img
+        src="./images/swerve-module.webp"
+        alt="CAD render of a robot mechanism: four blue treaded wheels driven by a belt, with two electric motors."
+        width="1800"
+        height="1391"
+      />
+      <figcaption>
+        <span>Design render</span>
+        <span>Onshape assembly</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+function Home() {
+  return (
+    <>
+      <div className="wrap hero">
+        <div className="hero-copy">
+          <h1>Students build a <span className="nowrap">120-pound</span> robot in six weeks.</h1>
+          <p className="hero-lede">
+            IGNIS Robotics is Team 12034, a student-run team at Milpitas High School.
+            Students design the robot in Onshape, machine and assemble the parts, wire
+            the control system, and write the code that runs it.
+          </p>
+          <div className="hero-actions">
+            <div className="actions">
+              <Link className="action action--primary" to="/about">
+                <span className="action-label">How the team works</span>
+                <span className="action-arrow" aria-hidden="true">→</span>
+              </Link>
+              <a
+                className="action"
+                href="https://www.firstinspires.org/programs/frc/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="action-label">What is FRC?</span>
+                <span className="action-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <HeroFigure />
+      </div>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="season">
+            <div className="season-head">
+              <h2>What a season looks like.</h2>
+              <p className="mono">One school year, four phases</p>
+            </div>
+            <ol className="season-track">
+              {seasonPhases.map((phase) => (
+                <li
+                  className={`season-item ${phase.build ? 'season-item--build' : ''}`}
+                  key={phase.what}
+                >
+                  <span className="season-when">{phase.when}</span>
+                  <span className="season-what">{phase.what}</span>
+                  <p>{phase.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="split">
+            <div className="split-body">
+              <h2>Most of us start from zero.</h2>
+              <p>
+                Roughly six in ten of us joined with no robotics or STEM background.
+                Fall training exists so that stops being a barrier: new members run the
+                tools and write code in their first semester, not their third.
+              </p>
+              <p>
+                Older students teach the workshops, then hand over whole subsystems.
+                The drivetrain, the intake, the wiring loom, the autonomous routines: one
+                person owns each of them and has to defend it.
+              </p>
+              <div className="actions">
+                <Link className="action" to="/contact">
+                  <span className="action-label">Join the team</span>
+                  <span className="action-arrow" aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+            <figure className="split-media split-media--portrait">
+              <img
+                src="./images/shop-cad.jpg"
+                alt="A student working in CAD on a laptop at a school desk, a monitor behind them."
+                width="1125"
+                height="1500"
+                loading="lazy"
+              />
+              <figcaption>Design review, before anything gets cut</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap proof">
+          <span className="proof-label">Backed by</span>
+          <div className="proof-logos">
+            {allSponsors.map((sponsor) => (
+              <SponsorLogo key={sponsor.name} sponsor={sponsor} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap closing">
+          <div>
+            <h2>Two ways in. Build with us, or fund the build.</h2>
+            <p className="closing-copy">
+              We are open to Milpitas High students at any experience level, engineers
+              who want to mentor, and companies that want their name on a robot that
+              competes.
+            </p>
+          </div>
+          <div className="actions">
+            <Link className="action action--primary" to="/contact">
+              <span className="action-label">Get in touch</span>
+              <span className="action-arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link className="action" to="/prospectus">
+              <span className="action-label">Sponsorship prospectus</span>
+              <span className="action-arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function About() {
+  return (
+    <>
+      <PageHead title="This is a build team first.">
+        The FIRST Robotics Competition hands high school students a game, a rulebook,
+        and six weeks. What you do with that time is the whole sport.
+      </PageHead>
+
+      <section className="section section--flush">
+        <div className="wrap">
+          <div className="split">
+            <div className="split-body">
+              <h2>What those six weeks contain.</h2>
+              <p>
+                In early January, FIRST publishes the season’s game: scoring rules, field
+                obstacles, and a pile of constraints that shrink the design space before
+                you have drawn anything. Six weeks later, the robot has to be finished.
+              </p>
+              <p>
+                In between: strategy, prototypes, full CAD assemblies, machined aluminum,
+                and a wired control system. Every robot has to fit inside a strict size
+                and weight limit, about 125 pounds without the battery and bumpers, and
+                survive dozens of matches without falling apart.
+              </p>
+            </div>
+            <figure className="split-media">
+              <img
+                src="./images/what-is-frc.jpg"
+                alt="Two FRC robots on the field during a match, with a crowd in the stands behind them."
+                width="1200"
+                height="800"
+                loading="lazy"
+              />
+              <figcaption>Match play, regional event</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="cols">
+            <div>
+              <h2>Lowering the barrier to competitive robotics.</h2>
+              <p>
+                Around 60% of our members join with little to no previous STEM or robotics
+                experience. Rather than reserving robot development for seniors, we run a
+                structured fall curriculum where new members handle shop tools, assemble
+                test mechanisms, and write robot code immediately.
+              </p>
+              <p>
+                Students learn through direct peer mentorship, taking ownership of entire
+                subassemblies and competition systems. Workshops run weekly at Milpitas
+                High School through the fall semester.
+              </p>
+            </div>
+            <dl className="facts">
+              <div className="fact">
+                <dt>Covers</dt>
+                <dd>Onshape modeling, shop tool safety, motor and gearbox selection, sensor integration, WPILib Java</dd>
+              </div>
+              <div className="fact">
+                <dt>Schedule</dt>
+                <dd>Weekly, fall semester</dd>
+              </div>
+              <div className="fact">
+                <dt>Location</dt>
+                <dd>Milpitas High School</dd>
+              </div>
+              <div className="fact">
+                <dt>Prerequisites</dt>
+                <dd>None</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="actions" style={{ marginTop: '2.5rem', maxWidth: '24rem' }}>
+            <Link className="action" to="/contact">
+              <span className="action-label">Ask about joining</span>
+              <span className="action-arrow" aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+function SponsorLogo({ sponsor }) {
+  const img = (
+    <img
+      src={sponsor.logo}
+      alt={`${sponsor.name} logo`}
+      loading="lazy"
+      style={{ '--logo-h': sponsor.logoHeight }}
+    />
+  )
+  return (
+    <div className="logo">
+      {sponsor.link ? (
+        <a href={sponsor.link} target="_blank" rel="noreferrer" aria-label={`${sponsor.name} website`}>
+          {img}
+        </a>
+      ) : (
+        img
+      )}
+    </div>
+  )
 }
 
 function Sponsors() {
   return (
     <>
-      <PageIntro
-        tag="Sponsors"
-        title="Sponsors."
-        copy="Funding from these organizations pays for parts, tools, registration, and travel for Team 12034."
-      />
+      <PageHead title="Sponsors.">
+        Funding from these organizations pays for parts, tools, registration, and travel
+        for Team 12034.
+      </PageHead>
 
-      <section className="section-wrap sponsor-section">
-        <div className="sponsor-tiers">
-          {sponsorTiers.map(({ tier, sponsors }) => {
-            const slug = tier.split(' ')[0].toLowerCase()
-            return (
-              <div className={`sponsor-tier-row tier-${slug}`} key={tier}>
-                <div className="sponsor-tier-label">
+      <section className="section section--flush">
+        <div className="wrap">
+          <div className="tiers">
+            {sponsorTiers.map(({ tier, sponsors }) => (
+              <div className="tier" key={tier}>
+                <div className="tier-name">
                   <h2>{tier}</h2>
                 </div>
-                <div className="sponsor-tier-entries">
+                <div className="tier-logos">
                   {sponsors.map((sponsor) => (
-                    <div className="sponsor-entry" key={sponsor.name}>
-                      <div className="sponsor-logo">
-                        {sponsor.link ? (
-                          <a href={sponsor.link} target="_blank" rel="noreferrer" aria-label={`${sponsor.name} website`}>
-                            <img src={sponsor.logo} alt={`${sponsor.name} logo`} />
-                          </a>
-                        ) : (
-                          <img src={sponsor.logo} alt={`${sponsor.name} logo`} />
-                        )}
-                      </div>
-                    </div>
+                    <SponsorLogo key={sponsor.name} sponsor={sponsor} />
                   ))}
                 </div>
               </div>
-            )
-          })}
-
-          <div className="mentor-panel">
-            <div className="mentor-label">
-              <h2>Substantial Supporter</h2>
+            ))}
+            <div className="tier tier--supporter">
+              <div className="tier-name">
+                <h2>Substantial Supporter</h2>
+              </div>
+              <div className="tier-logos">
+                <SponsorLogo sponsor={teamSupport} />
+                <span className="mono">Team 3256 · WarriorBorgs</span>
+              </div>
             </div>
-            <a
-              className="mentor-entry"
-              href={teamSupport.link}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`${teamSupport.name} page`}
-            >
-              <img src={teamSupport.logo} alt={`${teamSupport.name} logo`} />
-              <span className="mentor-team-id">Team 3256</span>
-            </a>
           </div>
         </div>
+      </section>
 
-        <div className="sponsor-info-grid">
-          <div className="sponsor-info-card">
+      <section className="section">
+        <div className="wrap cols">
+          <div>
             <h2>What funding covers</h2>
-            <ul className="sponsor-cost-list">
-              <li>
-                <span>Registration</span>
-                <span>$6,500 base registration + advancement fees</span>
-              </li>
-              <li>
-                <span>Motors and Electronics</span>
-                <span>Actuators, wiring, vision, and computing</span>
-              </li>
-              <li>
-                <span>Parts and Materials</span>
-                <span>Aluminum, polycarbonate, bearings, belts, fasteners</span>
-              </li>
-              <li>
-                <span>Tools</span>
-                <span>CNCs, saws, and hand tools</span>
-              </li>
-            </ul>
+            <dl className="facts">
+              <div className="fact">
+                <dt>Registration</dt>
+                <dd>$6,500 base registration plus advancement fees</dd>
+              </div>
+              <div className="fact">
+                <dt>Motors and electronics</dt>
+                <dd>Actuators, wiring, vision, and computing</dd>
+              </div>
+              <div className="fact">
+                <dt>Parts and materials</dt>
+                <dd>Aluminum, polycarbonate, bearings, belts, fasteners</dd>
+              </div>
+              <div className="fact">
+                <dt>Tools</dt>
+                <dd>CNCs, saws, and hand tools</dd>
+              </div>
+            </dl>
           </div>
-
-          <div className="sponsor-info-card">
+          <div>
             <h2>Become a sponsor</h2>
             <p>
-              Sponsorships and material donations go through our fiscal sponsor, The Hack Foundation
-              (Hack Club), a 501(c)(3). Donations are tax-deductible.
+              Sponsorships and material donations go through our fiscal sponsor, The Hack
+              Foundation (Hack Club), a 501(c)(3). Donations are tax-deductible.
             </p>
-            <div className="action-buttons">
-              <Link className="btn-primary" to="/prospectus">
-                Read the sponsorship prospectus →
+            <div className="actions" style={{ marginTop: '2rem' }}>
+              <Link className="action action--primary" to="/prospectus">
+                <span className="action-label">Read the sponsorship prospectus</span>
+                <span className="action-arrow" aria-hidden="true">→</span>
               </Link>
               <a
-                className="btn-secondary"
+                className="action"
                 href="https://hcb.hackclub.com/donations/start/ignis-robotics"
                 target="_blank"
                 rel="noreferrer"
               >
-                Donate ↗
+                <span className="action-label">Donate through Hack Club</span>
+                <span className="action-arrow" aria-hidden="true">↗</span>
               </a>
-              <Link className="link-inline" to="/contact">
-                Contact the team →
+              <Link className="action" to="/contact">
+                <span className="action-label">Contact the team</span>
+                <span className="action-arrow" aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
@@ -455,144 +602,143 @@ function Sponsors() {
 
 function Prospectus() {
   return (
-    <article className="prospectus">
-      <section className="pros-cover section-wrap">
-        <SectionTag>Sponsorship Prospectus · 2026–27 Season</SectionTag>
+    <article className="doc">
+      <div className="wrap doc-cover">
         <h1>Partner with IGNIS Robotics.</h1>
-        <p className="pros-lede">
+        <p className="doc-lede">
           IGNIS Robotics is FRC Team 12034, a student-founded, student-led team at
-          Milpitas High School. We take students, most with zero experience, and turn
-          them into engineers who design, machine, wire, and program industrial-scale
-          competition robots. Your sponsorship pays for the parts, tools, and
-          registrations that make that possible. It is tax-deductible through our
-          501(c)(3) fiscal sponsor.
+          Milpitas High School. We take students, most with zero experience, and turn them
+          into engineers who design, machine, wire, and program industrial-scale
+          competition robots. Your sponsorship pays for the parts, tools, and registrations
+          that make that possible. It is tax-deductible through our 501(c)(3) fiscal
+          sponsor.
         </p>
-        <ul className="pros-facts">
-          <li>FRC Team 12034 · Milpitas, CA</li>
-          <li>100% student-led</li>
-          <li>Tax-deductible giving</li>
-          <li>$21,300 season budget</li>
-        </ul>
-        <div className="pros-actions">
+        <dl className="doc-meta">
+          <div>
+            <dt>Team</dt>
+            <dd>FRC 12034</dd>
+          </div>
+          <div>
+            <dt>Season</dt>
+            <dd>2026–27</dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd>$21,300</dd>
+          </div>
+          <div>
+            <dt>Tax status</dt>
+            <dd>501(c)(3)</dd>
+          </div>
+        </dl>
+        <div className="actions no-print" style={{ marginTop: '2.5rem', maxWidth: '34rem' }}>
           <a
-            className="btn-primary"
+            className="action action--primary"
             href="https://hcb.hackclub.com/donations/start/ignis-robotics"
             target="_blank"
             rel="noreferrer"
           >
-            Donate ↗
+            <span className="action-label">Donate through Hack Club</span>
+            <span className="action-arrow" aria-hidden="true">↗</span>
           </a>
-          <Link className="btn-secondary" to="/contact">
-            Become a sponsor →
+          <Link className="action" to="/contact">
+            <span className="action-label">Become a sponsor</span>
+            <span className="action-arrow" aria-hidden="true">→</span>
           </Link>
-          <button className="btn-secondary" type="button" onClick={() => window.print()}>
-            Print / save PDF
+          <button className="action" type="button" onClick={() => window.print()}>
+            <span className="action-label">Print or save as PDF</span>
+            <span className="action-arrow" aria-hidden="true">↓</span>
           </button>
         </div>
-        <div className="pros-cover-media">
-          <img src="./images/Frontpageimage.png" alt="IGNIS Robotics team members gathered together" />
-        </div>
-      </section>
+      </div>
 
-      <section className="section-wrap pros-section">
-        <SectionTag>The competition</SectionTag>
-        <h2>What is the FIRST Robotics Competition?</h2>
+      <div className="wrap doc-section">
+        <h2>
+          <span className="doc-num">01</span>{' '}
+          <span>What the FIRST Robotics Competition is</span>
+        </h2>
         <p>
-          The FIRST Robotics Competition (FRC) is an international competition where
-          high school students collaborate to design, build, and program a robot to
-          complete a specific challenge. Each team is given just six weeks from
-          kickoff to competition to create a fully functional robot, operating like
-          a real engineering company under a real deadline.
+          The FIRST Robotics Competition is an international competition where high
+          school students design, build, and program a robot for a specific game. Each
+          team gets six weeks from kickoff to competition. Teams operate like a small
+          engineering company on a real deadline, because that is what they are.
         </p>
         <p>
-          FRC is widely considered one of the most advanced high school engineering
-          competitions in the world, for three reasons:
+          FRC is the most demanding high school engineering competition there is. The
+          robots are bigger, the parts cost more, and the game changes every year.
         </p>
-        <div className="pillar-grid">
-          <article className="pillar-card">
-            <span className="pillar-index">01</span>
-            <h3>The scale of the robots</h3>
-            <p>
-              FRC robots weigh up to 120 pounds and measure around 3 feet in size,
-              significantly larger and more complex than those in most student
-              competitions.
-            </p>
-          </article>
-          <article className="pillar-card">
-            <span className="pillar-index">02</span>
-            <h3>The complexity of the challenge</h3>
-            <p>
-              Every January brings a brand-new game: alliance play, precision scoring
-              tasks, and match strategy that demand real engineering trade-offs.
-            </p>
-          </article>
-          <article className="pillar-card">
-            <span className="pillar-index">03</span>
-            <h3>The funding it takes</h3>
-            <p>
-              Registration, industrial parts, and professional tooling make FRC
-              resource-intensive by design, which is exactly why sponsors are the
-              reason teams like ours exist.
-            </p>
-          </article>
-        </div>
-        <p className="pros-subhead">Students gain hands-on experience in:</p>
-        <ul className="pros-facts">
-          <li>Mechanical engineering</li>
-          <li>Electrical systems</li>
-          <li>Software development</li>
-        </ul>
-        <p className="pros-follow">
-          Teams use industry-grade tools such as CAD software like Onshape, and are
-          responsible for designing, manufacturing, and programming every aspect of
-          their robot.
+        <dl className="facts" style={{ marginTop: '1.75rem' }}>
+          <div className="fact">
+            <dt>Scale</dt>
+            <dd>Up to 120 pounds, roughly three feet on a side.</dd>
+          </div>
+          <div className="fact">
+            <dt>Complexity</dt>
+            <dd>A new game every January with its own scoring rules, field, and strategy.</dd>
+          </div>
+          <div className="fact">
+            <dt>Cost</dt>
+            <dd>Registration, industrial parts, and tooling make FRC expensive by design.</dd>
+          </div>
+        </dl>
+        <p style={{ marginTop: '1.5rem' }}>
+          Students come out of it with real experience in mechanical design, electrical
+          systems, and software, none of which arrives as a classroom exercise.
         </p>
-        <div className="pros-cover-media">
-          <img src="./images/What-is-FRC.jpg" alt="Robots competing in a FIRST Robotics match" />
-        </div>
-      </section>
+        <figure className="plate">
+          <img
+            src="./images/what-is-frc.jpg"
+            alt="Two FRC robots on the field during a match, with a crowd in the stands behind them."
+            width="1200"
+            height="800"
+            loading="lazy"
+          />
+        </figure>
+      </div>
 
-      <section className="section-wrap pros-section">
-        <SectionTag>The team</SectionTag>
-        <h2>Who we are and what your sponsorship builds.</h2>
+      <div className="wrap doc-section">
+        <h2>
+          <span className="doc-num">02</span>{' '}
+          <span>Who we are</span>
+        </h2>
         <p>
-          IGNIS Robotics is a student-led organization at Milpitas High School. We
-          work closely with our school to give students the opportunity to compete in
-          FRC and other robotics competitions and to prepare them for future STEM
-          careers through real-world engineering experience, not classroom exercises.
+          IGNIS Robotics is a student-led organization at Milpitas High School. We work
+          with our school to give students a way into competitive robotics and into
+          engineering work that is not a worksheet.
         </p>
         <p>
-          Our mission is to expand access to STEM through competitive robotics. That
-          means training students with no prior STEM experience (around 60% of our
-          members join as complete beginners), providing hands-on learning from day
-          one, and building skills in engineering, teamwork, and leadership while growing
-          a strong STEM culture on our campus and in our community.
+          Our mission is to expand access to STEM through competitive robotics. That means
+          training students with no prior experience (around 60% of our members join as
+          complete beginners), giving them real hardware on day one, and building a STEM
+          culture on campus that outlasts any one graduating class.
         </p>
-        <div className="pros-stat-grid">
-          <div className="pros-stat">
-            <span className="pros-stat-value">83%</span>
-            <span className="pros-stat-label">of FIRST alumni pursue a STEM major by their fourth year of college</span>
+        <div className="stats">
+          <div className="stat">
+            <span className="stat-value">83%</span>
+            <span className="stat-label">of FIRST alumni pursue a STEM major by their fourth year of college</span>
           </div>
-          <div className="pros-stat">
-            <span className="pros-stat-value">51%</span>
-            <span className="pros-stat-label">of female FIRST alumni major in engineering or computer science</span>
+          <div className="stat">
+            <span className="stat-value">51%</span>
+            <span className="stat-label">of female FIRST alumni major in engineering or computer science</span>
           </div>
-          <div className="pros-stat">
-            <span className="pros-stat-value">63%</span>
-            <span className="pros-stat-label">of FIRST alumni are employed in a STEM field</span>
+          <div className="stat">
+            <span className="stat-value">63%</span>
+            <span className="stat-label">of FIRST alumni are employed in a STEM field</span>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="section-wrap pros-section">
-        <SectionTag>Where the money goes</SectionTag>
-        <h2>A $21,300 season, item by item.</h2>
+      <div className="wrap doc-section">
+        <h2>
+          <span className="doc-num">03</span>{' '}
+          <span>Where the money goes</span>
+        </h2>
         <p>
-          Every dollar goes directly to designing, building, and competing: parts,
-          tools, registration, and travel. No salaries, no overhead.
+          Every dollar goes to designing, building, and competing: parts, tools,
+          registration, and travel. No salaries, no overhead.
         </p>
-        <div className="pros-table-scroll">
-          <table className="pros-table">
+        <div className="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th scope="col">Item</th>
@@ -603,146 +749,148 @@ function Prospectus() {
             <tbody>
               {prospectusBudget.map(([item, cost, detail]) => (
                 <tr key={item}>
-                  <td className="pros-table-item">{item}</td>
-                  <td className="pros-table-cost">{cost}</td>
+                  <td>{item}</td>
+                  <td className="num">{cost}</td>
                   <td>{detail}</td>
                 </tr>
               ))}
-              <tr className="pros-table-total">
-                <td className="pros-table-item">Total season budget</td>
-                <td className="pros-table-cost">$21,300</td>
+              <tr className="is-total">
+                <td>Total season budget</td>
+                <td className="num">$21,300</td>
                 <td>Registration, robot, tools, field, contingency</td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
 
-      <section className="section-wrap pros-section">
-        <SectionTag>Sponsorship tiers</SectionTag>
-        <h2>Pick a tier. Get recognized everywhere we compete.</h2>
+      <div className="wrap doc-section">
+        <h2>
+          <span className="doc-num">04</span>{' '}
+          <span>Sponsorship tiers</span>
+        </h2>
         <p>
-          These tiers are completely flexible. We are not selling a product, we are
-          building a long-term partnership. Tell us what works for you and we will
-          work something out. In-kind donations of tools, materials, and parts, as
-          well as engineering mentorship, are equally welcome.
+          These tiers are flexible. We are not selling a product; we are building a
+          long-term partnership, so tell us what works for you and we will work something
+          out. In-kind donations of tools, materials, and parts, and engineering
+          mentorship, are equally welcome.
         </p>
-        <div className="pros-table-scroll">
-          <table className="pros-table pros-tier-table">
+        <div className="table-wrap">
+          <table className="tier-table">
             <thead>
               <tr>
                 <th scope="col">Benefit</th>
                 {prospectusTiers.map((tier) => (
-                  <th scope="col" key={tier.name} className={tier.featured ? 'pros-tier-featured' : undefined}>
+                  <th scope="col" key={tier.name} className={tier.featured ? 'is-featured' : undefined}>
                     {tier.name}
-                    <span className="pros-tier-range">{tier.range}</span>
+                    <span className="tier-range">{tier.range}</span>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td className="pros-table-item">Website &amp; social media recognition</td>
+                <td>Website &amp; social media recognition</td>
                 {prospectusTiers.map((tier) => (
-                  <td key={tier.name}>{tier.website ? '✓' : '·'}</td>
+                  <td key={tier.name} className={tier.featured ? 'is-featured' : undefined}>
+                    {tier.website ? 'Included' : <span className="dash">—</span>}
+                  </td>
                 ))}
               </tr>
               <tr>
-                <td className="pros-table-item">Logo on team T-shirt</td>
+                <td>Logo on team T-shirt</td>
                 {prospectusTiers.map((tier) => (
-                  <td key={tier.name}>{tier.shirt}</td>
+                  <td key={tier.name} className={tier.featured ? 'is-featured' : undefined}>
+                    {tier.shirt}
+                  </td>
                 ))}
               </tr>
               <tr>
-                <td className="pros-table-item">Logo on the competition robot</td>
+                <td>Logo on the competition robot</td>
                 {prospectusTiers.map((tier) => (
-                  <td key={tier.name}>{tier.robot}</td>
+                  <td key={tier.name} className={tier.featured ? 'is-featured' : undefined}>
+                    {tier.robot}
+                  </td>
                 ))}
               </tr>
               <tr>
-                <td className="pros-table-item">Recognition page in team booklet</td>
+                <td>Recognition page in team booklet</td>
                 {prospectusTiers.map((tier) => (
-                  <td key={tier.name}>{tier.booklet ? 'Full page' : '·'}</td>
+                  <td key={tier.name} className={tier.featured ? 'is-featured' : undefined}>
+                    {tier.booklet ? 'Full page' : <span className="dash">—</span>}
+                  </td>
                 ))}
               </tr>
               <tr>
-                <td className="pros-table-item">Custom “Why you matter to us” video</td>
+                <td>Custom “why you matter to us” video</td>
                 {prospectusTiers.map((tier) => (
-                  <td key={tier.name}>{tier.video ? '✓' : '·'}</td>
+                  <td key={tier.name} className={tier.featured ? 'is-featured' : undefined}>
+                    {tier.video ? 'Included' : <span className="dash">—</span>}
+                  </td>
                 ))}
               </tr>
             </tbody>
           </table>
         </div>
-        <div className="pros-note">
+        <div className="note">
           <h3>Feature video program for Core and Title sponsors</h3>
           <p>
-            We produce a custom video showing exactly how your company or product
-            moves our team forward: the CAD software we design in, the tools we
-            machine with, the technology inside our robot. If your product is not
-            directly part of the build, we show how your support carried the team
-            through the season instead, showing the impact of your partnership on camera.
+            We produce a custom video showing exactly how your company or product moves
+            our team forward: the CAD software we design in, the tools we machine with, the
+            technology inside our robot. If your product is not directly part of the build,
+            we show how your support carried the team through the season instead, on camera.
           </p>
         </div>
-      </section>
+      </div>
 
-      <section className="section-wrap pros-section">
-        <SectionTag>Social proof</SectionTag>
-        <h2>Join the companies already behind us.</h2>
-        <div className="pros-logo-band">
-          {/* Single source of truth: renders every sponsor in sponsorTiers,
-              in tier order, with links wherever the Sponsors page has them.
-              Add/remove a sponsor there and this band follows automatically. */}
-          {sponsorTiers.flatMap(({ sponsors }) => sponsors).map((sponsor) => (
-            <span className="pros-logo" key={sponsor.name}>
-              {sponsor.link ? (
-                <a href={sponsor.link} target="_blank" rel="noreferrer" aria-label={`${sponsor.name} website`}>
-                  <img src={sponsor.logo} alt={`${sponsor.name} logo`} />
-                </a>
-              ) : (
-                <img src={sponsor.logo} alt={`${sponsor.name} logo`} />
-              )}
-            </span>
+      <div className="wrap doc-section">
+        <h2>
+          <span className="doc-num">05</span>{' '}
+          <span>Who is already behind us</span>
+        </h2>
+        <div className="logo-band">
+          {allSponsors.map((sponsor) => (
+            <SponsorLogo key={sponsor.name} sponsor={sponsor} />
           ))}
+          <SponsorLogo sponsor={teamSupport} />
         </div>
-      </section>
+      </div>
 
-      <section className="section-wrap pros-section">
-        <SectionTag>How to give</SectionTag>
-        <h2>Start with a conversation.</h2>
-        <ol className="pros-steps">
-          <li>
-            <span className="pros-step-index">1</span>
+      <div className="wrap doc-section">
+        <h2>
+          <span className="doc-num">06</span>{' '}
+          <span>How to give</span>
+        </h2>
+        <ol className="steps">
+          <li className="step">
             <div>
               <h3>Talk to us first</h3>
               <p>
-                Email{' '}
-                <a href="mailto:ignisrobotics@gmail.com">ignisrobotics@gmail.com</a>{' '}
+                Email <a className="inline-link" href="mailto:ignisrobotics@gmail.com">ignisrobotics@gmail.com</a>{' '}
                 and tell us you are interested. We will set up a time to talk through
                 tiers, recognition, and what works for both sides. Nothing is
                 one-size-fits-all.
               </p>
             </div>
           </li>
-          <li>
-            <span className="pros-step-index">2</span>
+          <li className="step">
             <div>
               <h3>Agree on the partnership</h3>
               <p>
-                Pick a tier or a custom amount, an in-kind donation of parts or tools,
-                or mentorship time. We confirm logo placement and recognition details
+                Pick a tier or a custom amount, an in-kind donation of parts or tools, or
+                mentorship time. We confirm logo placement and recognition details
                 together before any money moves.
               </p>
             </div>
           </li>
-          <li>
-            <span className="pros-step-index">3</span>
+          <li className="step">
             <div>
               <h3>Donate through our fiscal sponsor</h3>
               <p>
-                Once we have talked, complete your gift through The Hack Foundation
-                (Hack Club), a 501(c)(3) tax-exempt public charity, EIN 81-2908499.{' '}
+                Once we have talked, complete your gift through The Hack Foundation (Hack
+                Club), a 501(c)(3) tax-exempt public charity, EIN 81-2908499.{' '}
                 <a
+                  className="inline-link"
                   href="https://hcb.hackclub.com/donations/start/ignis-robotics"
                   target="_blank"
                   rel="noreferrer"
@@ -753,20 +901,37 @@ function Prospectus() {
             </div>
           </li>
         </ol>
-        <div className="pros-actions">
-          <a className="btn-primary" href="mailto:ignisrobotics@gmail.com">
-            Email the team
+        <div className="actions no-print" style={{ marginTop: '2.5rem', maxWidth: '34rem' }}>
+          <a className="action action--primary" href="mailto:ignisrobotics@gmail.com">
+            <span className="action-label">Email the team</span>
+            <span className="action-arrow" aria-hidden="true">→</span>
           </a>
           <a
-            className="btn-secondary"
+            className="action"
             href="https://hcb.hackclub.com/donations/start/ignis-robotics"
             target="_blank"
             rel="noreferrer"
           >
-            Donation portal ↗
+            <span className="action-label">Donation portal</span>
+            <span className="action-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-      </section>
+
+        <dl className="title-block">
+          <div>
+            <dt>Team</dt>
+            <dd>FRC Team 12034<br />Milpitas High School</dd>
+          </div>
+          <div>
+            <dt>Fiscal sponsor</dt>
+            <dd>The Hack Foundation (Hack Club)<br />EIN 81-2908499</dd>
+          </div>
+          <div>
+            <dt>Document</dt>
+            <dd>Sponsorship prospectus<br />2026–27 season</dd>
+          </div>
+        </dl>
+      </div>
     </article>
   )
 }
@@ -774,80 +939,69 @@ function Prospectus() {
 function Contact() {
   return (
     <>
-      <PageIntro
-        tag="Contact"
-        title="Get in touch with the team."
-        copy="Whether you are a student interested in joining, an engineer interested in mentoring, or a sponsor looking to partner, we would love to hear from you."
-      />
+      <PageHead title="Get in touch with the team.">
+        A student who wants to join, an engineer who wants to mentor, a sponsor who wants
+        to partner. Same inbox, and we read it.
+      </PageHead>
 
-      <section className="section-wrap contact-grid">
-        <div className="contact-card-primary">
-          <SectionTag>Direct Email</SectionTag>
-          <h2>General Inquiries</h2>
-          <a className="contact-email-link" href="mailto:ignisrobotics@gmail.com">
-            ignisrobotics@gmail.com
-          </a>
-          <div className="contact-info-list">
-            <div className="contact-info-item">
-              <span className="contact-info-label">School & Workshop Location</span>
-              <span className="contact-info-val">Milpitas High School · 1285 Escuela Pkwy, Milpitas, CA 95035</span>
-            </div>
-            <div className="contact-info-item">
-              <span className="contact-info-label">Response Time</span>
-              <span className="contact-info-val">We are a student-run team and review inbox messages regularly throughout the school week.</span>
-            </div>
-            <div className="contact-info-item">
-              <span className="contact-info-label">Fiscal Sponsorship</span>
-              <span className="contact-info-val">The Hack Foundation (Hack Club), 501(c)(3) tax-exempt public charity.</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="contact-sidebar">
-          <div className="sidebar-box">
-            <h3>Student Sign-Up</h3>
-            <p>
-              Looking to join the team for the upcoming season? Submit your information to receive meeting dates, training schedules, and parent permission forms.
-            </p>
-            <a
-              className="btn-primary"
-              href="https://docs.google.com/forms/d/1l_R-9AmQ9DnoN7g5jBsZwCWisd5Go2GexUSvODv12KM/viewform"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Student Sign-up Form ↗
+      <section className="section section--flush">
+        <div className="wrap contact-cols">
+          <div>
+            <a className="contact-email" href="mailto:ignisrobotics@gmail.com">
+              ignisrobotics@gmail.com
             </a>
+            <dl className="contact-facts">
+              <div className="contact-fact">
+                <dt>Where</dt>
+                <dd>Milpitas High School · 1285 Escuela Pkwy, Milpitas, CA 95035</dd>
+              </div>
+              <div className="contact-fact">
+                <dt>Response time</dt>
+                <dd>
+                  We are a student-run team and review inbox messages through the school
+                  week.
+                </dd>
+              </div>
+              <div className="contact-fact">
+                <dt>Fiscal sponsorship</dt>
+                <dd>The Hack Foundation (Hack Club), 501(c)(3) tax-exempt public charity.</dd>
+              </div>
+            </dl>
           </div>
-
-          <div className="sidebar-box">
-            <h3>Sponsor & Mentor Inquiries</h3>
-            <p>
-              We welcome corporate sponsorships, tool/material donations, and technical industry mentors in mechanical, electrical, or software engineering.
-            </p>
-            <Link className="link-inline" to="/prospectus">
-              Read the sponsorship prospectus →
-            </Link>
-          </div>
-
-          <div className="sidebar-box">
-            <h3>Follow Team 12034</h3>
-            <p>Watch match recordings and see build season updates:</p>
-            <div className="social-links">
+          <div>
+            <div className="actions">
               <a
-                className="social-link"
+                className="action action--primary"
+                href="https://docs.google.com/forms/d/1l_R-9AmQ9DnoN7g5jBsZwCWisd5Go2GexUSvODv12KM/viewform"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="action-label">Student sign-up form</span>
+                <span className="action-arrow" aria-hidden="true">↗</span>
+              </a>
+              <Link className="action" to="/prospectus">
+                <span className="action-label">Sponsorship prospectus</span>
+                <span className="action-arrow" aria-hidden="true">→</span>
+              </Link>
+              <a
+                className="action"
                 href="https://www.youtube.com/channel/UCkX5yUeLi_zcfDNouJ_GSyA"
                 target="_blank"
                 rel="noreferrer"
               >
-                YouTube ↗
+                <span className="action-label">YouTube</span>
+                <span className="action-note">Match recordings</span>
+                <span className="action-arrow" aria-hidden="true">↗</span>
               </a>
               <a
-                className="social-link"
+                className="action"
                 href="https://www.instagram.com/ignis_robotics/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Instagram ↗
+                <span className="action-label">Instagram</span>
+                <span className="action-note">Build season</span>
+                <span className="action-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -859,14 +1013,16 @@ function Contact() {
 
 function NotFound() {
   return (
-    <section className="not-found-wrap section-wrap">
-      <SectionTag>404 Error</SectionTag>
-      <h1>Page not found</h1>
-      <p>The page you requested does not exist or has been moved.</p>
-      <Link className="btn-primary" to="/">
-        Return to Home
-      </Link>
-    </section>
+    <div className="wrap not-found">
+      <h1>That page isn’t here.</h1>
+      <p>The link is broken or the page moved. The robot, at least, is where we left it.</p>
+      <div className="actions" style={{ maxWidth: '24rem' }}>
+        <Link className="action" to="/">
+          <span className="action-label">Back to the home page</span>
+          <span className="action-arrow" aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </div>
   )
 }
 
