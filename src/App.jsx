@@ -89,13 +89,6 @@ const sponsorTiers = [
   },
 ]
 
-const teamSupport = {
-  name: 'FRC Team 3256 · WarriorBorgs',
-  logo: './images/WarriorBorgs_3256_Logo_trim.png',
-  link: 'https://www.thebluealliance.com/team/3256',
-  logoHeight: '2.6rem',
-}
-
 const prospectusTiers = [
   {
     name: 'Silver',
@@ -532,15 +525,6 @@ function Sponsors() {
                 </div>
               </div>
             ))}
-            <div className="tier tier--supporter">
-              <div className="tier-head">
-                <h2 className="tier-name">Substantial supporter</h2>
-                <span className="tier-meta">Team 3256 · WarriorBorgs</span>
-              </div>
-              <div className="tier-logos">
-                <SponsorLogo sponsor={teamSupport} />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -852,7 +836,6 @@ function Prospectus() {
           {allSponsors.map((sponsor) => (
             <SponsorLogo key={sponsor.name} sponsor={sponsor} />
           ))}
-          <SponsorLogo sponsor={teamSupport} />
         </div>
       </div>
 
