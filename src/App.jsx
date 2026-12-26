@@ -149,6 +149,15 @@ function App() {
     window.scrollTo(0, 0)
   }, [location.pathname])
 
+  useEffect(() => {
+    if (!menuOpen) return
+    function onKeyDown(event) {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
   return (
     <div className="shell">
       <a className="skip" href="#main">
@@ -251,12 +260,23 @@ function PageHead({ title, children }) {
 function HeroFigure() {
   return (
     <figure className="hero-figure">
-      <img
-        src="./images/swerve-module.webp"
-        alt="CAD render of a robot mechanism: four blue treaded wheels driven by a belt, with two electric motors."
-        width="1800"
-        height="1391"
-      />
+      <div className="window-bar" aria-hidden="true">
+        <span className="window-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="window-title">Swerve module</span>
+        <span className="window-tag">CAD</span>
+      </div>
+      <div className="window-body">
+        <img
+          src="./images/swerve-module.webp"
+          alt="CAD render of a robot mechanism: four blue treaded wheels driven by a belt, with two electric motors."
+          width="1800"
+          height="1391"
+        />
+      </div>
       <figcaption>
         <span>Design render</span>
         <span>Onshape assembly</span>
@@ -294,7 +314,9 @@ function Home() {
             </div>
           </div>
         </div>
-        <HeroFigure />
+        <div className="hero-stage">
+          <HeroFigure />
+        </div>
       </div>
 
       <section className="section">
@@ -377,7 +399,7 @@ function Home() {
               competes.
             </p>
           </div>
-          <div className="actions">
+          <div className="actions actions--stack">
             <Link className="action action--primary" to="/contact">
               <span className="action-label">Get in touch</span>
               <span className="action-arrow" aria-hidden="true">→</span>
@@ -558,7 +580,7 @@ function Sponsors() {
               Sponsorships and material donations go through our fiscal sponsor, The Hack
               Foundation (Hack Club), a 501(c)(3). Donations are tax-deductible.
             </p>
-            <div className="actions" style={{ marginTop: '2rem' }}>
+            <div className="actions actions--stack" style={{ marginTop: '2rem' }}>
               <Link className="action action--primary" to="/prospectus">
                 <span className="action-label">Read the sponsorship prospectus</span>
                 <span className="action-arrow" aria-hidden="true">→</span>
@@ -615,7 +637,7 @@ function Prospectus() {
             <dd>501(c)(3)</dd>
           </div>
         </dl>
-        <div className="actions no-print" style={{ marginTop: '2.5rem', maxWidth: '34rem' }}>
+        <div className="actions no-print" style={{ marginTop: '2.5rem', maxWidth: '48rem' }}>
           <a
             className="action action--primary"
             href="https://hcb.hackclub.com/donations/start/ignis-robotics"
@@ -952,7 +974,7 @@ function Contact() {
             </dl>
           </div>
           <div>
-            <div className="actions">
+            <div className="actions actions--stack">
               <a
                 className="action action--primary"
                 href="https://docs.google.com/forms/d/1l_R-9AmQ9DnoN7g5jBsZwCWisd5Go2GexUSvODv12KM/viewform"
