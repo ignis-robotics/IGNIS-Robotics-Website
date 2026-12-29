@@ -46,7 +46,7 @@ surface, not an afterthought.
 
 Routes: home, about, sponsors, prospectus, contact, 404. React with Vite, hash
 routing, deployed to GitHub Pages through the workflow in `.github/workflows`. No
-backend, no CMS, no forms of its own — the student sign-up is a Google Form and all
+backend, no CMS, no forms of its own: the student sign-up is a Google Form and all
 contact is mailto.
 
 Constraints: every factual figure (budget lines, tier ranges, EIN, address, sponsor
@@ -67,11 +67,11 @@ Sponsor logos are third-party assets and are used unmodified and in their own co
 
 ## Evidence on Hand
 
-- `public/images/team-tab.png` — the icon lockup: white crest on `#0025FF`.
-- `public/images/team logo.png` — the crest alone, white line art on transparency.
-- `public/images/end-effector.webp` — CAD render of a robot end effector, on pure black.
-- `public/images/shop-cad.jpg` — a student working in Onshape on a laptop.
-- `public/images/what-is-frc.jpg` — an FRC match, photographed from the field level.
+- `public/images/team-tab.png`: the icon lockup: white crest on `#0025FF`.
+- `public/images/team logo.png`: the crest alone, white line art on transparency.
+- `public/images/end-effector.webp`: CAD render of a robot end effector, on pure black.
+- `public/images/shop-cad.jpg`: a student working in Onshape on a laptop.
+- `public/images/what-is-frc.jpg`: an FRC match, photographed from the field level.
 - Sponsor logos for Apple, NASA, Argosy Foundation, Google, PG&E, Protocase, and Team
   3256 WarriorBorgs.
 - Real budget, tier, and contact details in `src/App.jsx`.

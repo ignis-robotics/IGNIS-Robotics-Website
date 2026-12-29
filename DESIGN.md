@@ -69,24 +69,24 @@ h2 `clamp(1.75rem, 3.1vw, 2.75rem)`, body 16px, mono labels 10 to 11px uppercase
 
 ## Components
 
-- **Pill action** (`.action`) — the only button primitive. `<a>`, `<Link>`, and
+- **Pill action** (`.action`): the only button primitive. `<a>`, `<Link>`, and
   `<button>` share one style. Primary is white fill with dark ink; secondary is
   `--panel` with a visible border. Minimum height 44px. Stacked groups use
   `.actions--stack`; rows wrap with 12px gaps. Hover shifts background or border,
   press scales to 0.97, arrow translates 2px.
-- **Hero window** (`.hero-figure`) — the CAD render inside a rounded app frame: three
+- **Hero window** (`.hero-figure`): the CAD render inside a rounded app frame: three
   outlined dots and a mono label in the top bar, image on a black well, mono caption
   bar below. Soft white glow behind the frame.
-- **Figure** (`.split-media`, `.plate`) — image in a 14px panel with a hairline and a
+- **Figure** (`.split-media`, `.plate`): image in a 14px panel with a hairline and a
   mono caption below. Captions name the image.
-- **Season track** (`.season-track`) — one panel with four divided columns. The build
+- **Season track** (`.season-track`): one panel with four divided columns. The build
   season cell is raised and carries the 6px blue dot.
-- **Facts panel** (`.facts`, `.fact`) — definition list inside a rounded panel, two
+- **Facts panel** (`.facts`, `.fact`): definition list inside a rounded panel, two
   columns per row, hairline dividers.
-- **Document** (`.doc-*`) — the prospectus: cover, four-field meta strip, numbered
+- **Document** (`.doc-*`): the prospectus: cover, four-field meta strip, numbered
   sections, panel-wrapped tables, stats panel, logo band, steps panel, and a title
   block carrying team, fiscal sponsor, EIN, and season.
-- **Sponsor tiers** (`.tiers`, `.tier`) — one rounded panel per tier. The tier name
+- **Sponsor tiers** (`.tiers`, `.tier`): one rounded panel per tier. The tier name
   sits in the left column; logos sit on a black plate sized by per-logo `--logo-h`
   times per-tier `--logo-scale` (Title 2.3×, Core 1.3×, Gold 1.1×, Supporter 0.72×),
   with row padding falling along the same ladder. The Title panel has a stronger
