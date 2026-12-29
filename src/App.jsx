@@ -266,13 +266,13 @@ function HeroFigure() {
           <i />
           <i />
         </span>
-        <span className="window-title">Swerve module</span>
+        <span className="window-title">Intake</span>
         <span className="window-tag">CAD</span>
       </div>
       <div className="window-body">
         <img
-          src="./images/swerve-module.webp"
-          alt="CAD render of a robot mechanism: four blue treaded wheels driven by a belt, with two electric motors."
+          src="./images/intake.webp"
+          alt="CAD render of a robot intake: four blue compliant wheels on a shaft driven by a belt and gears from a motor, mounted on a tapered plate."
           width="1800"
           height="1391"
         />
