@@ -69,7 +69,7 @@ Sponsor logos are third-party assets and are used unmodified and in their own co
 
 - `public/images/team-tab.png` — the icon lockup: white crest on `#0025FF`.
 - `public/images/team logo.png` — the crest alone, white line art on transparency.
-- `public/images/intake.webp` — CAD render of a robot intake, on pure black.
+- `public/images/end-effector.webp` — CAD render of a robot end effector, on pure black.
 - `public/images/shop-cad.jpg` — a student working in Onshape on a laptop.
 - `public/images/what-is-frc.jpg` — an FRC match, photographed from the field level.
 - Sponsor logos for Apple, NASA, Argosy Foundation, Google, PG&E, Protocase, and Team
